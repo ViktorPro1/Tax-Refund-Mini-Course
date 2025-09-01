@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Повернення податку на дітей — інструкція (Польща)</title>
+    <style>
+        :root {
+            --bg: #f6f8fb;
+            --card: #fff;
+            --accent: #0b74da;
+            --muted: #6b7280;
+            --maxw: 900px
+        }
+
+        body {
+            font-family: Inter, system-ui, Segoe UI, Arial, sans-serif;
+            background: var(--bg);
+            color: #111;
+            margin: 0;
+            padding: 24px;
+            display: flex;
+            justify-content: center
+        }
+
+        .wrap {
+            max-width: var(--maxw);
+            width: 100%
+        }
+
+        header {
+            background: #690250;
+            /* насичений синій */
+            color: white;
+            /* контрастний текст */
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            text-align: center;
+            /* центрує текст по горизонталі */
+        }
+
+
+        h1 {
+            margin: 0;
+            font-size: 20px
+        }
+
+        p.lead {
+            margin: 8px 0 0;
+            color: rgb(22, 1, 1)
+        }
+
+        .card {
+            background: var(--card);
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(2, 6, 23, 0.06);
+            margin-bottom: 14px
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0
+        }
+
+        th,
+        td {
+            padding: 8px;
+            border-bottom: 1px solid #eef2f7;
+            text-align: left
+        }
+
+        th {
+            background: #fbfdff
+        }
+
+        ul {
+            margin: 8px 0 8px 20px
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .note {
+            background: #fff8e6;
+            padding: 10px;
+            border-left: 4px solid #ffcf4d;
+            border-radius: 6px
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #fff;
+            background: var(--accent)
+        }
+
+        .small {
+            font-size: 13px;
+            color: var(--muted)
+        }
+
+        pre {
+            background: #0f1724;
+            color: #e6eef8;
+            padding: 10px;
+            border-radius: 6px;
+            overflow: auto;
+            font-size: 13px
+        }
+
+        details {
+            margin-top: 10px
+        }
+
+        footer {
+            margin-top: 16px;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .btn-back {
+            display: inline-block;
+            background-color: #94037c;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-back:hover {
+            background-color: #360426;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <header>
+            <h1>Повернення податку — пільга на дітей (Ulga na dziecko) — практичний посібник</h1>
+            <p class="lead">Коротко, зрозуміло, з покроковими діями — як скористатися пільгою в Польщі (актуально для
+                річних декларацій 2024–2025).</p>
+        </header>
+
+        <div class="card" id="overview">
+            <h2>1. Що це за пільга</h2>
+            <p>Ulga na dziecko — це податкова пільга, яка дозволяє зменшити річний податок для батьків або опікунів, що
+                виховують дітей. Сума залежить від порядкового номера дитини (перша, друга, третя тощо) і застосовується
+                в річній декларації PIT.</p>
+            <p class="small muted">Джерело: офіційні сторінки податкової адміністрації Польщі та роз'яснення уряду.</p>
+        </div>
+
+        <div class="card" id="amounts">
+            <h2>2. Скільки можна отримати (ставки)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Порядок дитини</th>
+                        <th>Місяць</th>
+                        <th>Рік</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1-ша дитина</td>
+                        <td>92,67 zł</td>
+                        <td>1 112,04 zł</td>
+                    </tr>
+                    <tr>
+                        <td>2-га дитина</td>
+                        <td>92,67 zł</td>
+                        <td>1 112,04 zł</td>
+                    </tr>
+                    <tr>
+                        <td>3-тя дитина</td>
+                        <td>166,67 zł</td>
+                        <td>2 000,04 zł</td>
+                    </tr>
+                    <tr>
+                        <td>4-та і наступні</td>
+                        <td>225,00 zł</td>
+                        <td>2 700,00 zł</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="small muted">Ці ставки і величини використовуються в деклараціях за 2024–2025 рр. та наведені в
+                офіційних джерелах.</p>
+        </div>
+
+        <div class="card" id="limits">
+            <h2>3. Коли діє обмеження по доходу</h2>
+            <p>
+                Основне правило: для <strong>першої дитини</strong> застосовується ліміт доходу — якщо спільні доходи
+                подружжя перевищують 112&nbsp;000&nbsp;zł (або 56&nbsp;000&nbsp;zł для осіб, які самостійно виховують
+                дитину),
+                право на пільгу першої дитини може бути обмежене. Для <strong>другої дитини</strong> зазвичай немає
+                ліміту доходу —
+                пільга застосовується незалежно від доходу. Для третьої та четвертої дитини також немає обмеження по
+                доходу.
+                <br><br>
+                Пільгу можна отримувати до кінця року, в якому дитині виповнюється <strong>18 років</strong>,
+                або до <strong>25 років</strong>, якщо дитина навчається у школі чи ВНЗ і не має власних значних доходів
+                (крім стипендій чи дрібних підробітків).
+            </p>
+
+            <p class="note small">Уточнення по доходах: при обчисленні часто враховуються доходи, отримані за кордоном —
+                вони можуть вплинути на право скористатися пільгою.</p>
+        </div>
+
+        <div class="card" id="eligibility">
+            <h2>4. Хто має право — ключові правила</h2>
+            <ul>
+                <li>Право мають батьки, опікуни правові або прийомні батьки, які відповідають умовам за доходами та
+                    формою розрахунку податку.</li>
+                <li>Пільга розподіляється між батьками за домовленістю — обоє можуть ділити суму в будь-якій пропорції
+                    або один з батьків може заявити всю суму.</li>
+                <li>Якщо один з батьків працює за кордоном, доходи з-за кордону можуть враховуватись при встановленні
+                    ліміту (важливо перевіряти суму доходів у конкретному випадку).</li>
+            </ul>
+        </div>
+
+        <div class="card" id="documents">
+            <h2>5. Які документи потрібні</h2>
+            <ul>
+                <li>PESEL дитини — якщо присутній, обов'язково вказати.</li>
+                <li>Якщо немає PESEL — ім'я, прізвище і дата народження дитини (документ про народження).</li>
+                <li>Докази опіки/усиновлення, рішення суду або інші офіційні документи (якщо це не біологічні батьки).
+                </li>
+                <li>Документи про доходи (за роки, що розглядаються), включаючи довідки/заходи з-за кордону, якщо такі
+                    були.</li>
+            </ul>
+        </div>
+
+        <div class="card" id="howto">
+            <h2>6. Кроки: як подати і що робити</h2>
+            <ol>
+                <li>Підготуйте всю інформацію про дітей (PESEL або дані з свідоцтва про народження) і довідки про
+                    доходи.</li>
+                <li>Заповніть річну декларацію: зазвичай <code>PIT-37</code> (основна для працівників) або
+                    <code>PIT-36</code> (якщо оподатковуєтеся самостійно). До декларації додається <code>PIT/O</code> —
+                    додаток по ulgach (в деяких випадках).
+                </li>
+                <li>У розділі про ulgi (пільги) внесіть дані про дітей, вкажіть, яку частку пільги заявляєте (якщо
+                    подружжя — вкажіть поділ).</li>
+                <li>Подайте декларацію електронно через e-Deklaracje або через профіль платника Podatki.gov.pl / ePUAP
+                    або подайте паперову декларацію у місцевому urzędzie skarbowym.</li>
+                <li>Збережіть підтвердження подачі. Якщо вам належить zwrot (повернення), кошти надійдуть на вказаний
+                    банківський рахунок в подальшому.</li>
+            </ol>
+            <p class="small muted">Типові форми: PIT-37, PIT-36, додаток PIT/O. Перевіряйте поточні терміни подачі на
+                офіційних ресурсах.</p>
+        </div>
+
+        <div class="card" id="examples">
+            <h2>7. Практичні приклади</h2>
+            <p><strong>Приклад 1.</strong> Подружжя з двома дітьми: кожній дитині припадає 1 112,04 zł. Ви можете
+                заявити всю суму на одного з батьків або розділити між двома.</p>
+            <p><strong>Приклад 2.</strong> Подружжя з доходами , якщо їхній спільний річний дохід
+                перевищує
+                112&nbsp;000&nbsp;zł (або 56&nbsp;000&nbsp;zł для одного з батьків, що виховує дитину самостійно), вони
+                втрачають
+                право на пільгу на першу дитину. Для другої та наступних дітей обмеження по доходу немає.</p>
+
+        </div>
+
+        <div class="card" id="faq">
+            <h2>8. Часті питання (FAQ)</h2>
+            <details>
+                <summary>Чи можуть отримати пільгу особи, які не мають PESEL у дитини?</summary>
+                <div class="small">Так. Потрібно вказати ім'я, прізвище та дату народження; подача можлива, але простіше
+                    з PESEL.</div>
+            </details>
+            <details>
+                <summary>Що робити якщо доходи за кордоном?</summary>
+                <div class="small">Документи про доходи з-за кордону додаються при розрахунку доходу — це може вплинути
+                    на право на пільгу першої дитини.</div>
+            </details>
+        </div>
+
+        <div class="card">
+            <h2>9. Джерела і куди звертатися</h2>
+            <p class="small">Цей документ підготовлено на основі офіційних матеріалів податкової служби Польщі та
+                урядових роз'яснень. Завжди перевіряйте остаточні правила на сайті Podatki.gov.pl або на gov.pl.</p>
+            <p class="small">Офіційні ресурси: podatki.gov.pl, gov.pl — розділи про Ulga na dziecko та e‑deklaracje.</p>
+        </div>
+
+        <footer class="card small">
+            <p class="small muted">Оновлено: Актуальні ставки і правила на 2025 рік. Цей матеріал — довідковий;
+                остаточну правову консультацію надає urzad skarbowy або сертифікований податковий консультант.</p>
+        </footer>
+
+        <div style="text-align: center; margin: 30px 0;">
+            <a href="index.html" class="btn-back">Повернутись на головну</a>
+        </div>
+    </div>
+
+    <script>
+        function scrollToSection(e, id) { e.preventDefault(); document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' }) }
+        // Невеликий скрипт для копіювання прикладу рядка для банку/PESEL
+        (function () {
+            // додаткові можливості можна підключити пізніше
+        })();
+    </script>
+</body>
+
+</html>

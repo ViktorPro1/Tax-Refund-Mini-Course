@@ -1,0 +1,21 @@
+{
+  "name": "Все що стосується PIT",
+  "short_name": "PIT",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b74da",
+  "description": "Мінікурс по поверненню податків PIT у Польщі.",
+  "icons": [
+    {
+      "src": "/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Програми для повернення податків (PIT-11)</title>
+    <style>
+        /* Базові стилі */
+        :root {
+            --brand: #005baa;
+            --bg: #f7f9fc;
+            --card: #ffffff;
+            --text: #222;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        header {
+            background-color: var(--brand);
+            color: #f2f2f8;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.3rem;
+            color: #fff;
+            text-shadow: 0 0 12px #000, 0 0 20px #000;
+            display: inline-block;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.08);
+        }
+
+        main {
+            max-width: 920px;
+            margin: 1.2rem auto;
+            padding: 1.2rem;
+        }
+
+        .intro {
+            background: var(--card);
+            border-radius: 8px;
+            padding: 1rem 1.1rem;
+            box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+            margin-bottom: 1.2rem;
+        }
+
+        h2 {
+            color: var(--brand);
+            margin: 0 0 .6rem 0;
+            text-align: center;
+        }
+
+        p {
+            margin: .5rem 0;
+        }
+
+        ul {
+            margin: .5rem 0 1rem 1.1rem;
+        }
+
+        .program {
+            background: var(--card);
+            border-radius: 8px;
+            padding: 1rem;
+            box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+            margin-bottom: 1rem;
+        }
+
+        .program .meta {
+            font-size: .95rem;
+            color: #444;
+            margin-bottom: .6rem;
+        }
+
+        .img-placeholder {
+            width: 100%;
+            height: 180px;
+            background: #eef3fb;
+            border: 1px dashed #c8d8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #5b6f91;
+            border-radius: 6px;
+            margin-top: 2.7rem;
+            margin-bottom: 12px;
+        }
+
+        .note {
+            font-size: .92rem;
+            color: #333;
+            background: #fff9db;
+            border-left: 4px solid #ffd24d;
+            padding: .6rem .8rem;
+            margin-top: .6rem;
+            border-radius: 4px;
+        }
+
+        /* Кнопка посилання */
+        .link {
+            display: inline-block;
+            margin-top: .6rem;
+            color: var(--brand);
+            text-decoration: none;
+            border: 1px solid var(--brand);
+            padding: .4rem .7rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            color: #666;
+            font-size: .9rem;
+        }
+
+        .btn-back {
+            display: inline-block;
+            background-color: #042a94;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-back:hover {
+            background-color: #04184e;
+        }
+
+        /* Адаптив для мобільних, особливо 420px */
+        @media (max-width:420px) {
+            main {
+                padding: .8rem;
+                margin: 0.8rem;
+            }
+
+            header h1 {
+                font-size: 1.05rem;
+                padding: .2rem .5rem;
+            }
+
+            .img-placeholder {
+                height: 140px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Модуль: <br>Програми для повернення податків <br>(PIT-11)</h1>
+    </header>
+
+    <main>
+        <section class="intro">
+            <h2>Коротко — що тут і для кого</h2>
+            <p>Ця сторінка пояснює простими словами всі програми та сервіси, якими ви можете скористатися для повернення
+                податку з Польщі на підставі документа <strong>PIT-11</strong> (довідка про доходи від роботодавця).
+                Текст розрахований на людину без спеціальних знань: крок за кроком — що це за сервіс, що від вас
+                потрібно, плюси/мінуси, та як підготувати документи.</p>
+            <p>Польські офіційні назви вказано в лапках і в дужках даю переклад українською.</p>
+        </section>
+
+        <!-- PROGRAM 1 -->
+        <article class="program" id="epit">
+            <h2>1. e-PIT (офіційна електронна декларація)</h2>
+            <div class="meta">Сайт: <strong>podatki.gov.pl</strong> — офіційний сервіс Міністерства фінансів Польщі
+            </div>
+
+            <p><strong>Що це:</strong> державна онлайн-система, куди роботодавці та податкова передають дані. Система
+                може автоматично підготувати вашу декларацію (попередньо заповнити) на основі отриманого PIT-11.</p>
+
+            <p><strong>Навіщо потрібна:</strong> подати річну декларацію (наприклад, PIT-37) та отримати повернення
+                надміру сплаченого податку.</p>
+
+            <p><strong>Що робити простими кроками:</strong></p>
+            <ul>
+                <li>Зайдіть на сайт podatki.gov.pl → розділ e-PIT.</li>
+                <li>Авторизуйтесь (PESEL або NIP; у деяких випадках — довірчий профіль/albo e-PUAP або bankID — але
+                    звичайно достатньо даних із PIT-11).</li>
+                <li>Перевірте попередньо заповнені дані (доходи, податкові внески, відрахування).</li>
+                <li>Додайте пільги (наприклад, «ulga na dziecko» — пільга на дитину) або банківський рахунок для
+                    повернення (numer konta).</li>
+                <li>Підпишіть і надішліть декларацію — от і все.</li>
+            </ul>
+
+            <p><strong>Переваги:</strong> офіційно, безпечніше, часто вже заповнено державою — треба лише перевірити.
+            </p>
+            <p><strong>Недоліки:</strong> інтерфейс часом складний для першого разу; іноді потрібні додаткові дані для
+                авторизації.</p>
+
+            <div class="img-placeholder">
+                <img src="images/e-pit-example.jpg" alt="Приклад e-PIT" width="300" height="200">
+            </div>
+        </article>
+
+
+        <!-- PROGRAM 2 -->
+        <article class="program" id="twoj-epit">
+            <h2>2. Twój e-PIT («Твій e-PIT») — автоматичний варіант</h2>
+            <div class="meta">Частина офіційного сервісу, де держава попередньо готує декларацію</div>
+
+            <p><strong>Що це:</strong> підсистема, де держава вже заповнює декларацію за вас на основі інформації від
+                роботодавця (PIT-11). Вам залишається перевірити, підтвердити або внести зміни.</p>
+
+            <p><strong>Як користуватися:</strong> авторизуєтесь на порталі, переглядаєте автоматично згенеровану
+                декларацію, перевіряєте розділи: особисті дані, доходи (przychody), сплачені внески (potrącone zaliczki
+                na podatek), пільги (ulgi). Якщо усе вірно — натискаєте «potwierdź» (підтвердити).</p>
+
+            <p><strong>Коли зручно:</strong> якщо у вас прості відносини з роботодавцем (один роботодавець, стандартні
+                відрахування). Для складніших випадків краще редагувати вручну.</p>
+
+            <div class="img-placeholder">
+                <img src="images/twoj-epit-example.png" alt="Приклад twoj-epit" width="300" height="200">
+            </div>
+        </article>
+
+        <!-- PROGRAM 3 -->
+        <article class="program" id="pitax">
+            <h2>3. PITax.pl (онлайн-сервіс)</h2>
+            <div class="meta">Незалежний приватний сервіс — зручний інтерфейс для заповнення і відправки PIT</div>
+
+            <p><strong>Що це:</strong> польський комерційний сайт/сервіс для складання декларацій. Є безкоштовні і
+                платні опції, іноді з додатковими підказками та підтримкою.</p>
+
+            <p><strong>Чому обирають:</strong> інтерфейс часто більш дружній для користувача, ніж офіційний; є підказки
+                крок за кроком, можливість зберегти PDF або відправити декларацію онлайн.</p>
+
+            <p><strong>Як працює:</strong> вводите дані з PIT-11 (працедавець, суми), вказуєте пільги, додаєте
+                банківський рахунок — сервіс формує декларацію, яку можна перевірити і відправити.</p>
+
+            <p class="note">Увага: завжди перевіряйте, куди сервіс відправляє декларацію — краще використовувати
+                можливість згенерувати PDF і відправити через офіційний канал, якщо сумніваєтесь.</p>
+
+            <div class="img-placeholder">
+                <img src="images/pitax.png" alt="Приклад pitax" width="300" height="200">
+            </div>
+        </article>
+
+        <!-- PROGRAM 4 -->
+        <article class="program" id="edeklaracje">
+            <h2>4. eDeklaracje / e-Deklaracje (офіційна програма для комп'ютера)</h2>
+            <div class="meta">Програма від Міністерства фінансів для підготовки і відправки декларацій</div>
+
+            <p><strong>Що це:</strong> офіційний пакет (десктоп-додаток), який дозволяє підготувати декларацію офлайн і
+                потім
+                відправити її в податкову електронно.</p>
+
+            <p><strong>Кому підходить:</strong> тим, хто віддає перевагу працювати на ПК без залежності від
+                веб-інтерфейсу.
+                Потрібне Java-середовище для роботи (зверніть увагу на сумісність і оновлення).</p>
+
+            <p><strong>Порядок роботи:</strong> завантажити програму з офіційного сайту, встановити, заповнити поля
+                (включно з
+                PIT-11 даними), підписати (електронним підписом або іншими методами) і відправити.</p>
+
+            <div class="img-placeholder">
+                <img src="images/edeklaracje.png" alt="Приклад edeklaracje" width="300" height="200">
+            </div>
+        </article>
+
+        <!-- PROGRAM 5 -->
+        <article class="program" id="pitformat">
+            <h2>5. PIT Format / локальні програми (desktop)</h2>
+            <div class="meta">Незалежні програми для підготовки PIT — зручно зберігати локальні копії</div>
+
+            <p><strong>Що це:</strong> різні десктоп-додатки (безкоштовні або умовно-безкоштовні), які дозволяють
+                формувати
+                декларацію, зберігати її та друкувати.</p>
+
+            <p><strong>Переваги:</strong> зберігаєте копію у себе, можна працювати офлайн, зручно для людей, які
+                зберігають
+                податкові документи локально.</p>
+
+            <p><strong>Недоліки:</strong> треба перевіряти оновлення програми — податкове законодавство змінюється, і
+                стара
+                програма може формувати некоректні форми.</p>
+
+            <div class="img-placeholder">
+                <img src="images/pit-format.png" alt="Приклад PIT Format" width="300" height="200">
+            </div>
+        </article>
+
+        <!-- PROGRAM 6 -->
+        <article class="program" id="podatnik">
+            <h2>6. Podatnik.info та інші приватні сервіси</h2>
+            <div class="meta">Підбірка приватних порталів і сервісів, що спрощують підготовку і подачу</div>
+
+            <p>Є кілька популярних інформаційних сервісів і платформ (наприклад <strong>Podatnik.info</strong>), які
+                дають
+                підказки, калькулятори і короткі інструкції. Часто вони пропонують можливість платної допомоги або
+                консультації.
+            </p>
+
+            <p><strong>Коли використовувати:</strong> якщо потрібна консультація, або ви не впевнені в трактуванні
+                пільг/знижок
+                — можна скористатися консультацією на комерційних порталах.</p>
+
+            <div class="img-placeholder">
+                <img src="images/podatnik-info.jpg" alt="Приклад Podatnik.info" width="300" height="200">
+            </div>
+        </article>
+
+        <!-- Загальні поради -->
+        <section class="program">
+            <h2>Загальні поради по вибору програми</h2>
+            <ul>
+                <li><strong>Починайте з e-PIT</strong> — це офіційно і часто вже заповнено.</li>
+                <li><strong>Якщо не впевнені — збережіть PDF</strong> перед відправкою або зробіть скрін. Зберігайте
+                    копії
+                    PIT-11 і відправленої декларації.</li>
+                <li><strong>Перевіряйте поля з польськими назвами:</strong> <em>Przychody</em> (дохід), <em>Dochód</em>
+                    (чистий
+                    дохід), <em>Ulga na dziecko</em> (пільга на дитину), <em>Numer konta</em> (номер рахунку).</li>
+                <li><strong>Безпека:</strong> завжди перевіряйте адресу сайту (офіційний — podatki.gov.pl). Не вводьте
+                    дані на
+                    підозрілих сайтах.</li>
+                <li><strong>Резервний варіант:</strong> якщо сумніваєтеся — скористайтеся офіційною програмою
+                    eDeklaracje
+                    (desktop) або зверніться за платною консультацією до перевіреного бухгалтера.</li>
+            </ul>
+
+            <p class="note">Пам'ятайте: незалежно від програми, головне — точність даних із PIT-11 від роботодавця.
+                Помилка у
+                сумі або PESEL/NIP здатна призвести до відмови або затримки повернення.</p>
+        </section>
+        <div style="text-align: center; margin: 30px 0;">
+            <a href="index.html" class="btn-back">Повернутись на головну</a>
+        </div>
+        <footer>
+            <div>© 2025 Все що стосується PIT</div>
+        </footer>
+    </main>
+
+    <script>
+        // Мінімальний скрипт — підсвітка секцій у адресі (необов'язково)
+        (function () {
+            // Якщо URL має хеш, прокрутимо до секції
+            if (location.hash) {
+                var id = location.hash.slice(1);
+                var el = document.getElementById(id);
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        })();
+    </script>
+</body>
+
+</html>

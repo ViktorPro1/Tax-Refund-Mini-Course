@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://everything-related-to-pit.netlify.app/sitemap.xml

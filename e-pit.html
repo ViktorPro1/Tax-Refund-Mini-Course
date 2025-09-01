@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Як заповнити e-PIT — модуль мінікурсу</title>
+    <meta name="description"
+        content="Покрокова інструкція: як заповнити e-PIT. Поради, нюанси, часті помилки. Модуль для мінікурсу повернення податків." />
+
+    <style>
+        /* ===== Базові стилі (чіткі, професійні) ===== */
+        :root {
+            --bg: #fafafa;
+            --card: #ffffff;
+            --muted: #6b7280;
+            --accent: #0b74da;
+            --danger: #c53030;
+            --success: #15803d;
+            --glass: rgba(11, 116, 218, 0.06);
+            --max-width: 1100px;
+            font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+            color-scheme: light;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            background: var(--bg);
+            color: #111;
+        }
+
+        .wrapper {
+            max-width: var(--max-width);
+            margin: 28px auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            justify-content: center;
+            /* додати це */
+            margin-bottom: 20px;
+            background-color: #af1602;
+            color: #fffdfd;
+            text-align: center;
+            padding: 20px 10px;
+        }
+
+
+        header h1 {
+            font-size: 20px;
+            margin: 0;
+            text-align: center;
+        }
+
+
+        header .subtitle {
+            color: #111111;
+            font-size: 13px;
+        }
+
+        /* Card */
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(17, 17, 17, 0.06);
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            font-size: 18px;
+        }
+
+        .lead {
+            color: var(--muted);
+            margin-bottom: 12px;
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 18px;
+        }
+
+        @media (max-width:980px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .toc {
+                order: -1
+            }
+        }
+
+        /* Table of contents / side */
+        .toc {
+            position: sticky;
+            top: 20px;
+            padding: 14px;
+            border-radius: 10px;
+            background: linear-gradient(180deg, var(--glass), transparent);
+            font-size: 14px;
+        }
+
+        .toc h3 {
+            margin: 0 0 8px 0;
+            font-size: 14px;
+        }
+
+        .toc a {
+            display: block;
+            color: var(--accent);
+            text-decoration: none;
+            margin: 6px 0;
+            font-weight: 600;
+        }
+
+        /* Step styles */
+        .step {
+            display: flex;
+            gap: 18px;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid #eef2f7;
+            margin-bottom: 12px;
+            align-items: flex-start;
+        }
+
+        .step-num {
+            width: 54px;
+            height: 54px;
+            border-radius: 8px;
+            background: #f1f8ff;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            border: 1px solid rgba(11, 116, 218, 0.12);
+        }
+
+        .step-body {
+            flex: 1;
+        }
+
+        .step-body h3 {
+            margin: 0 0 6px 0;
+            font-size: 16px;
+        }
+
+        .step-body p {
+            margin: 6px 0;
+            color: #222;
+        }
+
+        .screenshot {
+            max-width: 100%;
+            border-radius: 8px;
+            border: 1px solid #e6eef8;
+            background: #fbfdff;
+            padding: 6px;
+            box-sizing: border-box;
+        }
+
+        .hint {
+            margin-top: 8px;
+            padding: 10px;
+            border-radius: 8px;
+            background: #fffbe6;
+            border: 1px solid #ffecb5;
+            color: #5a4b00;
+            font-size: 14px;
+        }
+
+        .note {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 6px;
+        }
+
+        .danger {
+            color: var(--danger);
+            font-weight: 700;
+        }
+
+        .success {
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        /* Expandable hints */
+        .details-toggle {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            cursor: pointer;
+            color: var(--accent);
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .details-content {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            background: #f8fafc;
+            border: 1px solid #e6eef8;
+        }
+
+        .open .details-content {
+            display: block;
+        }
+
+        /* FAQ / list */
+        .faq-item {
+            border-top: 1px solid #f2f5f9;
+            padding: 12px 0;
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .faq-answer {
+            display: none;
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .faq-open .faq-answer {
+            display: block;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: 1px solid transparent;
+            background: var(--accent);
+            color: white;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid rgba(11, 116, 218, 0.12);
+        }
+
+        /* Small utilities */
+        .small {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .ks-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .pill {
+            background: #f1f5f9;
+            padding: 6px 8px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        /* Print optimization */
+        @media print {
+            body {
+                background: white;
+                color: black
+            }
+
+            .toc,
+            .btn {
+                display: none
+            }
+        }
+
+        /* Image lightbox (simple) */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 9999;
+        }
+
+        .lightbox img {
+            max-width: 92%;
+            max-height: 92%;
+            border-radius: 6px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .lightbox.show {
+            display: flex;
+        }
+
+        .meta {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        /* Accessibility focus */
+        a:focus,
+        button:focus {
+            outline: 3px solid rgba(11, 116, 218, 0.16);
+            outline-offset: 3px
+        }
+
+        .btn-back {
+            display: inline-block;
+            background-color: #cf0404;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-back:hover {
+            background-color: #690909;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+        <header>
+            <div>
+                <h1>
+                    Модуль: <br>Як заповнити e-PIT
+                </h1>
+            </div>
+        </header>
+
+        <div class="grid">
+            <main>
+
+
+                <!-- ===== Вступ ===== -->
+                <section class="card" id="intro">
+                    <h2>Вступ </h2>
+                    <p class="lead">e-PIT — офіційний електронний сервіс (портал) для заповнення та подання податкових
+                        декларацій у Польщі. Сервіс дозволяє швидше отримати повернення податку, зменшує помилки й дає
+                        змогу надсилати декларацію онлайн. Цей модуль пояснює процес крок за кроком та виділяє нюанси,
+                        які часто призводять до відмови.</p>
+
+                    <h3>Кому це підходить</h3>
+                    <ul>
+                        <li>Працівникам, які отримали PIT-11 від роботодавця.</li>
+                        <li>Осіб, які працювали за кордоном і хочуть повернути надміру сплачений податок.</li>
+                        <li>Фізичним особам, які мають право на відрахування (на дітей, медичні витрати тощо).</li>
+                    </ul>
+
+                    <h3>Що ця інструкція дасть</h3>
+                    <p>Покрокове керівництво для людини без досвіду: підготовка документів, заповнення полів, перевірки,
+                        відправка, контролювання статусу подання й уникнення типових помилок.</p>
+                </section>
+
+                <!-- ===== Підготовка ===== -->
+                <section class="card" id="prepare">
+                    <h2>Що підготувати перед початком</h2>
+                    <ol>
+                        <li><strong>PIT-11</strong> від роботодавця (PDF/папір). Перевірити, що дані працівника, суми та
+                            індентифікаційний номер (PESEL/NIP) зазначені правильно.</li>
+                        <li><strong>Profil zaufany / e-dziecko / ePUAP</strong> — обліковий запис для електронного
+                            підпису (якщо потрібно підписувати звіт цифрово).</li>
+                        <li><strong>Дані банку</strong> — IBAN для повернення коштів.</li>
+                        <li><strong>Особисті документи</strong> — PESEL (якщо є), документ, що посвідчує особу (якщо
+                            PESEL відсутній), адреса резидентства.</li>
+                        <li><strong>Скан/фото документів</strong> — місця для завантаження: посвідчення, довіреності (за
+                            потреби).</li>
+                        <li><strong>Список відрахувань</strong> — на дітей, медичні витрати, навчання, внески PF,
+                            страхування тощо.</li>
+                    </ol>
+                    <p class="note">Порада: перед початком бажано зробити окрему папку з файлами та коротким текстовим
+                        файлом, де записані точні суми з PIT-11. Це прискорить роботу та зменшить ризик помилок.</p>
+                </section>
+
+                <!-- ===== Покрокова інструкція ===== -->
+                <section class="card" id="steps">
+                    <h2>Покрокова інструкція — кроки</h2>
+
+                    <!-- Step 1 -->
+                    <article class="step" id="step1">
+                        <div class="step-num">1</div>
+                        <div class="step-body">
+                            <h3>Зайти на офіційний портал e-PIT</h3>
+                            <p>Відкрийте браузер і пройдіть на офіційний державний портал або на сторінку e-PIT у
+                                Міністерстві фінансів. Переконайтесь, що в адресному рядку — правильний домен уряду
+                                (https та надійний сертифікат).</p>
+
+                            <img src="images/step1.png" alt="Головна сторінка e-PIT — приклад" class="screenshot" />
+
+                            <div class="hint"><strong>Порада:</strong> Перевірте SSL (замочок в адресному рядку). Ніколи
+                                не вводьте особисті дані на сумнівних сайтах або через email-посилання.</div>
+
+                            <div class="details-content">
+                                <ul>
+                                    <li>Домен має бути офіційним (наприклад, gov.pl або інший піддомен міністерства).
+                                    </li>
+                                    <li>Переконайтесь, що немає орфографічних змін у домені (наприклад, gov-pl замість
+                                        gov.pl).</li>
+                                    <li>Якщо використовується мобільний телефон — уникайте загальнодоступного Wi-Fi при
+                                        введенні даних.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Step 2 -->
+                    <article class="step" id="step2">
+                        <div class="step-num">2</div>
+                        <div class="step-body">
+                            <h3>Авторизація: увійти через Profil Zaufany або інший метод</h3>
+                            <p>Виберіть спосіб аутентифікації. Найбезпечніший — Profil Zaufany (засвідчений профіль).
+                                Альтернативи: ePUAP, bankID (якщо доступно).</p>
+
+                            <img src="images/step2.png" alt="Екран авторизації e-PIT" class="screenshot" />
+
+                            <div class="hint"><strong>Нюанс:</strong> Якщо у вас немає Profil Zaufany — можна створити,
+                                але це додатковий крок (реєстрація через банк або в офісі). Для простих випадків можна
+                                також скористатися вибраним методом електронного підпису.</div>
+
+                            <div class="details-content">
+                                <ol>
+                                    <li>Перевірте логін/сертифікати банку.</li>
+                                    <li>Оновіть сторінку, очистіть кеш або спробуйте інший браузер
+                                        (Chrome/Edge/Firefox).</li>
+                                    <li>Якщо блокування пов'язане з Profil Zaufany — зверніться до служби підтримки
+                                        порталу або в банк.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Step 3 -->
+                    <article class="step" id="step3">
+                        <div class="step-num">3</div>
+                        <div class="step-body">
+                            <h3>Вибрати рік та тип декларації</h3>
+                            <p>Після входу перевірте, що обрано правильний податковий рік (наприклад, 2024). Далі —
+                                оберіть тип декларації (PIT-37, PIT-36, тощо). Для більшості працівників — PIT-37.</p>
+
+                            <img src="images/step3.png" alt="Вибір типу декларації та року" class="screenshot" />
+
+                            <div class="note">Правильний рік та тип — основне джерело помилок. Якщо оберете не той рік,
+                                декларація буде неправильна.</div>
+
+                            <div class="details-content">
+                                <p>Додайте всі PIT-11 по черзі у секцію доходів. Сума доходів має відповідати сумі всіх
+                                    доданих документів.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Step 4 -->
+                    <article class="step" id="step4">
+                        <div class="step-num">4</div>
+                        <div class="step-body">
+                            <h3>Заповнення блоків: особисті дані та доходи</h3>
+                            <p>Перенесіть дані з PIT-11: NIP/PESEL, прізвище, ім'я, адреса. Вводьте суми доходів,
+                                податку та внесків точно так, як в документі.</p>
+
+                            <img src="images/step4.png" alt="Заповнення полів з PIT-11" class="screenshot" />
+
+                            <div class="hint"><strong>Контроль:</strong> Перевірте кожну цифру — округлення,
+                                коми/крапки. Якщо PIT-11 надано в іншій валюті — переклад в EUR/PLN має бути вказаний
+                                згідно з інструкціями (рідко для внутрішніх випадків).</div>
+
+                            <div class="details-content">
+                                <ul>
+                                    <li>Вкажіть правомірні відрахування (наприклад, на дітей, інвалідність).</li>
+                                    <li>Підтверджуйте документами — скани або номери рішень, якщо потрібно.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Step 5 -->
+                    <article class="step" id="step5">
+                        <div class="step-num">5</div>
+                        <div class="step-body">
+                            <h3>Перевірка розрахунку: автоматичні підсумки та ручна верифікація</h3>
+                            <p>Після введення всіх чисел система показує підсумки: загальний податок, сума
+                                повернення/доплати. Не покладайтеся лише на автоматичний підрахунок — звірте зі своїми
+                                розрахунками.</p>
+
+                            <img src="images/step5.jpg" alt="Підсумок розрахунку" class="screenshot" />
+
+                            <div class="hint">Якщо сума повернення менша, перевірте, чи не вказані зайві відрахування,
+                                чи правильно додані всі PIT-11.</div>
+                        </div>
+                    </article>
+
+                    <!-- Step 6 -->
+                    <article class="step" id="step6">
+                        <div class="step-num">6</div>
+                        <div class="step-body">
+                            <h3>Вкажіть реквізити для повернення</h3>
+                            <p>У розділі «IBAN» введіть номер рахунку. Пере
+                                вірте IBAN двічі — помилка призведе до
+                                затримки повернення.</p>
+
+                            <div class="note">Порада: використовуйте рахунок у банку, яким ви регулярно користуєтесь.
+                                Для іноземних рахунків додаткові реквізити можуть знадобитися.</div>
+                        </div>
+                    </article>
+
+                    <!-- Step 7 -->
+                    <article class="step" id="step7">
+                        <div class="step-num">7</div>
+                        <div class="step-body">
+                            <h3>Остання перевірка та відправка</h3>
+                            <p>Перевірте всі поля, натисніть «Підписати та відправити» (jeśli wymagane — підпис за
+                                допомогою Profil Zaufany). Збережіть копію в PDF для свого архіву.</p>
+
+                            <img src="images/step7.png" alt="Підписання та відправка декларації" class="screenshot" />
+
+                            <div class="success">Після успішної відправки отримаєте потвердження/результат з номером.
+                                Збережіть цей номер (і скрін, і PDF).</div>
+                        </div>
+                    </article>
+
+                    <!-- Step 8 -->
+                    <article class="step" id="step8">
+                        <div class="step-num">8</div>
+                        <div class="step-body">
+                            <h3>Отримання статусу подачі декларації — код відповіді сервера</h3>
+                            <p>Після натискання кнопки «Відправити» система повертає код відповіді сервера, який
+                                підтверджує результат
+                                операції. Найважливіший код — <strong>200</strong>, що означає успішне прийняття
+                                декларації.</p>
+
+                            <div class="note">
+                                <strong>Що означають основні коди:</strong>
+                                <ul>
+                                    <li><strong>200</strong> — декларація прийнята. Ви отримуєте підтвердження з
+                                        унікальним номером
+                                        (potwierdzenie) — збережіть його для підтвердження подачі.</li>
+                                    <li><strong>400</strong> — помилка у заповненні (bad request). Перевірте всі поля,
+                                        особливо обов’язкові,
+                                        правильність форматів і відсутність помилок у документах.</li>
+                                    <li><strong>401</strong> — проблема з аутентифікацією. Переконайтеся, що ви увійшли
+                                        у систему коректно
+                                        через Profil Zaufany або інший метод.</li>
+                                    <li><strong>403</strong> — доступ заборонений. Можливо, ви намагаєтесь подати
+                                        декларацію не за свій
+                                        обліковий запис або втрачені права доступу.</li>
+                                    <li><strong>409</strong> — декларація за цей період вже подана. Якщо треба внести
+                                        зміни — створюйте
+                                        уточнену декларацію (korekta).</li>
+                                    <li><strong>500</strong> — внутрішня помилка сервера. Спробуйте пізніше або
+                                        зверніться до служби
+                                        підтримки.</li>
+                                </ul>
+                            </div>
+
+                            <p>Якщо отримали код відмінний від 200 — не ігноруйте помилку, уважно прочитайте
+                                повідомлення, спробуйте
+                                виправити вказані проблеми і подати декларацію повторно.</p>
+
+                            <div class="hint">
+                                <strong>Порада:</strong> Завжди зберігайте підтвердження подачі (PDF або скріншот), воно
+                                може знадобитись
+                                при подальшому спілкуванні з податковою.
+                            </div>
+                        </div>
+                    </article>
+
+
+                </section>
+
+                <!-- ===== Нюанси та особливі випадки ===== -->
+                <section class="card" id="nuances">
+                    <h2>Нюанси та особливі випадки</h2>
+
+
+                    <h3>Особи з кількома роботодавцями</h3>
+                    <p>Додавайте всі PIT-11. Перевіряйте, чи сумарні суми доходів і відрахувань збігаються. Уникайте
+                        подвійного відрахування однієї витрати.</p>
+
+                    <h3>Повернення на рахунок іншої особи</h3>
+                    <p>Дозволено лише з письмовою згодою. У деяких випадках потрібна нотаріальна довіреність.</p>
+
+                    <h3>Податкові пільги на дітей</h3>
+                    <p>Для підтвердження права на пільгу треба мати документи та, можливо, спільну декларацію
+                        батьків/опікунів — система вимагатиме вказати дані дітей.</p>
+
+                    <div class="note">Юридична підказка: якщо випадок складний (підприємницька діяльність, доходи з
+                        капіталу, іноземні доходи) — краще проконсультуватися з податковим консультантом перед подачею.
+                    </div>
+                </section>
+
+                <!-- ===== Часті помилки ===== -->
+                <section class="card" id="errors">
+                    <h2>Часті помилки і як їх уникнути</h2>
+                    <ul>
+                        <li><strong>Неправильний PESEL/NIP</strong> — веде до відхилення декларації.</li>
+                        <li><strong>Невірно додані PIT-11</strong> — пропущений роботодавець або неверні суми.</li>
+                        <li><strong>Невірний IBAN</strong> — гроші загальмуються в банку або повертаються.</li>
+                        <li><strong>Непідтверджені відрахування</strong> — без документів відмовлять у поверненні.</li>
+                        <li><strong>Застаріла інформація про місце проживання</strong> — не доходять документи чи
+                            повідомлення.</li>
+                    </ul>
+                </section>
+
+                <!-- ===== FAQ ===== -->
+                <section class="card" id="faq">
+                    <h2>FAQ — відповіді на типові питання</h2>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <div>Скільки часу триває повернення коштів?</div>
+                            <div class="small">+</div>
+                        </div>
+                        <div class="faq-answer">Типово 30–90 днів, але точні терміни залежать від навантаження
+                            податкової та складності
+                            випадку.</div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <div>Що робити, якщо декларація відхилена?</div>
+                            <div class="small">+</div>
+                        </div>
+                        <div class="faq-answer">Перевірте причину відмови у повідомленні. Зазвичай треба подати уточнену
+                            декларацію або
+                            надати додаткові документи.</div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <div>Можна подати кілька декларацій одночасно?</div>
+                            <div class="small">+</div>
+                        </div>
+                        <div class="faq-answer">Не треба дублювати декларації за той самий рік. Якщо потрібно внести
+                            зміни — подається
+                            уточнена декларація (korekta).</div>
+                    </div>
+
+                </section>
+                <!-- ===== Корисні посилання ===== -->
+                <section class="card" id="links">
+                    <h2>Корисні посилання та документи</h2>
+                    <ul>
+                        <li>Офіційний портал e-PIT —
+                            <a href="https://www.podatki.gov.pl/uk/tv-i-e-pit/" target="_blank"
+                                rel="noopener noreferrer" class="small">
+                                https://www.podatki.gov.pl/uk/tv-i-e-pit/
+                            </a>
+                        </li>
+                        <li>Інструкція Profil Zaufany —
+                            <a href="https://pz.gov.pl/pz/index" target="_blank" rel="noopener noreferrer"
+                                class="small">
+                                https://pz.gov.pl/pz/index
+                            </a>
+                        </li>
+                    </ul>
+                </section>
+                <div style="text-align: center; margin: 30px 0;">
+                    <a href="index.html" class="btn-back">Повернутись на головну</a>
+                </div>
+
+            </main>
+
+        </div>
+
+        <script>
+            // FAQ toggle
+            function toggleFAQ(el) {
+                const item = el.parentElement;
+                item.classList.toggle('faq-open');
+                // змінити знак +/- (доступно для стилізації)
+                const sign = el.querySelector('.small');
+                if (sign) sign.textContent = item.classList.contains('faq-open') ? '−' : '+';
+            }
+
+            // Плавний скрол при переходах в TOC
+            document.querySelectorAll('.toc a').forEach(a => {
+                a.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const id = this.getAttribute('href').slice(1);
+                    const el = document.getElementById(id);
+                    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            });
+
+        </script>
+</body>
+
+</html>
